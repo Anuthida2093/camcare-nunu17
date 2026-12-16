@@ -6,6 +6,7 @@
   "scripts": {
     "create-superadmin": "node --env-file=.env create-superadmin.mjs",
     "migrate": "node --env-file=.env migrate-from-sheets.mjs",
+    "setup-demo": "node setup-demo.mjs",
     "seed-demo": "node --env-file=.env.demo seed-demo.mjs"
   },
   "dependencies": {

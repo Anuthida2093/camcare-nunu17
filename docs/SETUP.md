@@ -14,7 +14,7 @@
 ### 2. สร้างฐานข้อมูล
 เลือกวิธีใดวิธีหนึ่ง
 - **SQL Editor:** เปิด `supabase/migrations/20261216000000_camcare_init.sql` แล้ววางทั้งไฟล์ใน **SQL Editor → Run**
-- **Supabase CLI:** `supabase link --project-ref <ref>` แล้วตามด้วย `supabase db push`
+- **Supabase CLI:** `supabase link --project-ref <ref>` แล้วตามด้วย `supabase db push --remote`
 
 ### 3. ตั้งค่า Authentication (สำคัญ)
 ไปที่ **Authentication → Sign In / Providers → Email**
@@ -97,20 +97,17 @@ npm run dev                    # http://localhost:5173
 ## ข้อมูลสมมติสำหรับเว็บเดโม
 ใช้กับ **โปรเจกต์ Supabase ที่แยกไว้สำหรับเดโมเท่านั้น** ห้ามใช้กับระบบจริง เพราะสคริปต์จะสร้างบัญชีทดลองที่แชร์รหัสผ่านกัน
 
-1. สร้างโปรเจกต์ Supabase ใหม่ แล้วทำตามข้อ 2-3 ด้านบน
-2. สร้างไฟล์ `scripts/.env.demo` (ไฟล์นี้ไม่ขึ้น git)
 ```bash
-SUPABASE_URL=https://YOUR-DEMO-REF.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=YOUR-DEMO-SERVICE-ROLE-KEY
-AUTH_EMAIL_DOMAIN=users.camcare.internal
-DEMO_PASSWORD=ตั้งรหัสผ่านสำหรับบัญชีทดลอง
-```
-3. รัน
-```bash
+npx supabase login
+npx supabase projects create camcare-demo --org-id <org-id> --region ap-southeast-1   # รอประมาณ 2 นาทีให้โปรเจกต์พร้อม
 cd scripts
-npm run seed-demo -- --dry-run                     # ดูจำนวนข้อมูล ยังไม่เขียน
-npm run seed-demo -- --confirm-ref YOUR-DEMO-REF   # ใส่ข้อมูลจริง (รันซ้ำได้)
+npm install
+npm run setup-demo -- --ref <รหัสโปรเจกต์เดโม>
 ```
+คำสั่งสุดท้ายสร้างตาราง ใส่ข้อมูลสมมติ ทดสอบล็อกอิน และ build เว็บไว้ที่ `frontend/dist-demo` จากนั้นลากโฟลเดอร์นี้ไปวางที่ https://app.netlify.com/drop
+
+key และรหัสผ่านบัญชีทดลองเก็บใน `scripts/.env.demo` ซึ่งไม่ขึ้น git รันเฉพาะการใส่ข้อมูลใหม่ได้ด้วย `npm run seed-demo -- --confirm-ref <รหัสโปรเจกต์เดโม>`
+
 ได้บัญชี `demo.user` (ลูกค้า) และ `demo.staff` (พนักงาน) สคริปต์ไม่สร้างบัญชีผู้ดูแลระบบ และจะหยุดเองถ้าพบงานที่ไม่ใช่ข้อมูลเดโมในฐานข้อมูล
 
 ---
@@ -128,7 +125,7 @@ npm run seed-demo -- --confirm-ref YOUR-DEMO-REF   # ใส่ข้อมูล
 ## การดูแลรักษา
 - **อัปเดตเว็บ:** `git pull` แล้วรัน `docker compose up -d --build`
 - **ดู log:** `docker compose logs -f web`
-- **แก้ฐานข้อมูล:** สร้างไฟล์ migration ใหม่ใน `supabase/migrations/` แล้วรัน `supabase db push` (อย่าแก้ไฟล์เดิมที่รันไปแล้ว)
+- **แก้ฐานข้อมูล:** สร้างไฟล์ migration ใหม่ใน `supabase/migrations/` แล้วรัน `supabase db push --remote` (อย่าแก้ไฟล์เดิมที่รันไปแล้ว)
 - **ตรวจความปลอดภัย:** ใช้ **Advisors → Security Advisor** ใน Supabase Dashboard
   - คำเตือนเรื่อง view `cctv_public` เป็นสิ่งที่ตั้งใจไว้ เพราะ view นี้เปิดให้หน้าแผนที่สาธารณะเห็นเฉพาะชื่อ พิกัด และสถานะกล้อง
 

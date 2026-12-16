@@ -1,0 +1,6 @@
+# Minimal Supabase CLI config for CAMCARE (only the parts this project relies on).
+# Run `supabase link --project-ref <ref>` before `supabase db push` / `functions deploy`.
+project_id = "camcare"
+
+[functions.admin-users]
+verify_jwt = true

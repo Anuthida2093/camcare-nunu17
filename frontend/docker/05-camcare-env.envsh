@@ -1,0 +1,30 @@
+#!/bin/sh
+# Sourced by the nginx entrypoint before templates are rendered.
+# Writes the runtime config for the SPA and derives values used by the CSP.
+if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_ANON_KEY:-}" ]; then
+  echo "CAMCARE: SUPABASE_URL and SUPABASE_ANON_KEY must be set (see .env.example)" >&2
+  exit 1
+fi
+case "$SUPABASE_URL" in
+  https://*) ;;
+  http://localhost*|http://127.0.0.1*) ;;
+  *) echo "CAMCARE: SUPABASE_URL must start with https://" >&2; exit 1 ;;
+esac
+
+SUPABASE_URL="${SUPABASE_URL%/}"
+export SUPABASE_URL
+export SUPABASE_WS_URL="$(printf '%s' "$SUPABASE_URL" | sed 's#^http#ws#')"
+export AUTH_EMAIL_DOMAIN="${AUTH_EMAIL_DOMAIN:-users.camcare.internal}"
+export IDLE_TIMEOUT_MINUTES="${IDLE_TIMEOUT_MINUTES:-30}"
+
+js_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/</\\u003c/g'; }
+
+mkdir -p /tmp/camcare
+cat > /tmp/camcare/env-config.js <<JS
+window.__CAMCARE_CONFIG__ = {
+  SUPABASE_URL: "$(js_escape "$SUPABASE_URL")",
+  SUPABASE_ANON_KEY: "$(js_escape "$SUPABASE_ANON_KEY")",
+  AUTH_EMAIL_DOMAIN: "$(js_escape "$AUTH_EMAIL_DOMAIN")",
+  IDLE_TIMEOUT_MINUTES: "$(js_escape "$IDLE_TIMEOUT_MINUTES")"
+};
+JS

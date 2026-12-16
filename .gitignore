@@ -1,0 +1,19 @@
+# secrets: every .env variant except the templates
+.env
+.env.*
+!.env.example
+
+node_modules
+dist
+*.zip
+*.log
+.DS_Store
+
+# local Supabase CLI state
+supabase/.temp
+supabase/.branches
+
+# reports and temporary passwords written by the migration script
+scripts/migration-*.csv
+scripts/migration-*.json
+*.xlsx

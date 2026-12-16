@@ -1,0 +1,43 @@
+# Rendered by envsubst at container start (only ${SUPABASE_URL} and ${SUPABASE_WS_URL} are substituted).
+server_tokens off;
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    client_max_body_size 1m;
+
+    # ---- security headers (server level; no add_header inside locations) ----
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: ${SUPABASE_URL} https://tile.openstreetmap.org; font-src 'self' data:; connect-src 'self' ${SUPABASE_URL} ${SUPABASE_WS_URL} https://nominatim.openstreetmap.org; frame-src https:; media-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1024;
+
+    location = /healthz { access_log off; default_type text/plain; return 200 "ok"; }
+
+    location = /env-config.js {
+        alias /tmp/camcare/env-config.js;
+        default_type application/javascript;
+        expires -1;
+    }
+
+    location /assets/ {
+        expires 1y;
+        try_files $uri =404;
+    }
+
+    location ~ /\. { deny all; }
+
+    location / {
+        expires -1;
+        try_files $uri /index.html;
+    }
+}

@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition
+           focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .label { @apply mb-1.5 block text-xs font-semibold text-slate-600; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+           active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-indigo-600 text-white shadow-sm hover:bg-indigo-700; }
+  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-danger { @apply btn border border-red-200 bg-red-50 text-red-600 hover:bg-red-100; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+  .th { @apply sticky top-0 z-10 bg-slate-50 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500; }
+  .td { @apply px-4 py-3 align-middle; }
+}
+
+.leaflet-container { font-family: inherit; }
+.cctv-marker {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 9999px; border: 2px solid #fff; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+}
+.cctv-marker svg { width: 16px; height: 16px; }
+.cctv-normal { background: #10b981; }
+.cctv-stream { background: #3b82f6; }
+.cctv-external { background: #eab308; }
+.cctv-abnormal { background: #ef4444; animation: pulse-red 1.5s infinite; }
+@keyframes pulse-red { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.6); } 50% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } }
+
+/* ---------------- Printing: only the print portal is printed ---------------- */
+.print-root { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body > *:not(.print-root) { display: none !important; }
+  .print-root { display: block !important; color: #000; font-size: 12px; }
+  .print-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-root table { width: 100%; border-collapse: collapse; }
+  .print-root th, .print-root td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .print-root th { background: #f1f5f9; }
+  .print-root thead { display: table-header-group; }
+  .print-root tr, .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+}

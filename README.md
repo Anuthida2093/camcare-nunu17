@@ -4,6 +4,8 @@
 
 พัฒนาด้วย **React** และ **Supabase** กำหนดสิทธิ์ 4 ระดับด้วย **Row Level Security** มี Audit Log และแจ้งเตือนแบบเรียลไทม์
 
+**🔗 เว็บเดโม: https://camcare-nunu17.netlify.app** (หน้าแผนที่ดูได้โดยไม่ต้องล็อกอิน งานและกล้องตัวอย่างเป็นข้อมูลสมมติ)
+
 > **English:** CAMCARE is a web app for CCTV maintenance teams. It covers repairs, warranty claims, equipment loans, installations and inventory, with a public camera map. Built with React and Supabase, it enforces four access levels through PostgreSQL Row Level Security, and includes an audit log and real-time notifications.
 
 ## ฟีเจอร์หลัก
